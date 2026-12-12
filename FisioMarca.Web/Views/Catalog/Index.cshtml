@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Catálogo de servicios";
+}
+
+<div class="fm-page-container">
+
+    <div class="fm-page-heading">
+        <div>
+            <span class="fm-eyebrow">NUESTROS TRATAMIENTOS</span>
+            <h1>Catálogo de servicios</h1>
+            <p>Encuentra la atención que necesitas para tu bienestar.</p>
+        </div>
+
+        <a asp-controller="Cart"
+           asp-action="Index"
+           class="btn fm-btn-outline-primary">
+            Mi carrito
+        </a>
+    </div>
+
+    <form id="catalogTokenForm">
+        @Html.AntiForgeryToken()
+    </form>
+
+    <div class="fm-filter-bar mb-4">
+        <div class="row g-3">
+            <div class="col-md-9">
+                <input id="serviceSearch"
+                       class="form-control"
+                       placeholder="Buscar servicio..."/>
+            </div>
+
+            <div class="col-md-3">
+                <button id="btnSearchServices"
+                        type="button"
+                        class="btn fm-btn-primary w-100">
+                    Buscar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="catalogMessage"></div>
+
+    <div id="servicesContainer" class="row g-4">
+
+        <div class="col-12 text-center py-5">
+            <div class="spinner-border text-primary"></div>
+            <p class="mt-2">Cargando servicios...</p>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/catalog.js"
+            asp-append-version="true"></script>
+}

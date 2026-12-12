@@ -1,0 +1,123 @@
+﻿@model FisioMarca.Web.Models.ViewModels.Payments.RegisterPaymentViewModel
+
+@{
+    ViewData["Title"] = "Registrar pago";
+}
+
+<div class="fm-page-container">
+
+    <div class="fm-page-heading">
+        <div>
+            <span class="fm-eyebrow">FINALIZA TU RESERVA</span>
+            <h1>Registrar pago</h1>
+            <p>Selecciona el método de pago y adjunta tu comprobante.</p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="fm-content-card">
+
+                <form id="paymentForm"
+                      asp-controller="Payments"
+                      asp-action="Register"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           asp-for="AppointmentId"/>
+
+                    <input type="hidden"
+                           asp-for="ProofFilePath"
+                           id="proofFilePath"/>
+
+                    <div class="fm-appointment-reference mb-4">
+
+                        <span>Reserva N.º</span>
+
+                        <strong>@Model.AppointmentId</strong>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label asp-for="PaymentMethodId"
+                               class="form-label">
+                            Método de pago
+                        </label>
+
+                        <select asp-for="PaymentMethodId"
+                                id="paymentMethod"
+                                class="form-select">
+
+                            <option value="">
+                                Cargando métodos de pago...
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div id="proofSection" class="mb-4">
+
+                        <label class="form-label">
+                            Comprobante de pago
+                        </label>
+
+                        <input type="file"
+                               id="paymentProof"
+                               class="form-control"
+                               accept=".jpg,.jpeg,.png,.pdf"/>
+
+                        <small class="text-muted">
+                            Formatos permitidos: JPG, PNG y PDF. Máximo 5 MB.
+                        </small>
+
+                        <div id="proofUploadMessage" class="mt-2"></div>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label asp-for="PaymentReference"
+                               class="form-label">
+                            Número de operación
+                        </label>
+
+                        <input asp-for="PaymentReference"
+                               class="form-control"
+                               placeholder="Número de operación"/>
+
+                    </div>
+
+                    <div class="alert alert-info">
+                        El pago quedará pendiente de validación
+                        administrativa. La cita se confirmará
+                        después de la aprobación.
+                    </div>
+
+                    <div id="paymentMessage"></div>
+
+                    <button type="submit"
+                            id="btnRegisterPayment"
+                            class="btn fm-btn-primary w-100">
+                        Registrar pago
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/payments.js"
+            asp-append-version="true"></script>
+}

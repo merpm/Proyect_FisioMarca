@@ -1,0 +1,110 @@
+﻿@model FisioMarca.Web.Models.ViewModels.Appointments.CreateAppointmentViewModel
+
+@{
+    ViewData["Title"] = "Reservar cita";
+}
+
+<div class="fm-page-container">
+
+    <div class="fm-page-heading">
+        <div>
+            <span class="fm-eyebrow">AGENDA DE ATENCIÓN</span>
+            <h1>Reserva tu cita</h1>
+            <p>Selecciona al profesional y el horario que necesitas.</p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="fm-content-card">
+
+                <div id="appointmentMessage"></div>
+
+                <form id="appointmentForm"
+                      asp-controller="Appointments"
+                      asp-action="CreateAjax"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-4">
+
+                        <label asp-for="PhysiotherapistId"
+                               class="form-label">
+                            Identificador del fisioterapeuta
+                        </label>
+
+                        <input asp-for="PhysiotherapistId"
+                               type="number"
+                               min="1"
+                               class="form-control"
+                               placeholder="ID del fisioterapeuta"/>
+
+                        <span asp-validation-for="PhysiotherapistId"
+                              class="text-danger small">
+                        </span>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label asp-for="StartsAt"
+                               class="form-label">
+                            Fecha y hora de atención
+                        </label>
+
+                        <input asp-for="StartsAt"
+                               type="datetime-local"
+                               class="form-control"
+                               asp-format="{0:yyyy-MM-ddTHH:mm}"/>
+
+                        <span asp-validation-for="StartsAt"
+                              class="text-danger small">
+                        </span>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label asp-for="PatientNotes"
+                               class="form-label">
+                            Observaciones
+                        </label>
+
+                        <textarea asp-for="PatientNotes"
+                                  class="form-control"
+                                  rows="4"
+                                  placeholder="Motivo de consulta u observaciones">
+                        </textarea>
+
+                    </div>
+
+                    <div class="alert alert-info">
+                        La disponibilidad y los horarios serán
+                        validados por el backend al crear la reserva.
+                    </div>
+
+                    <button type="submit"
+                            id="btnAppointment"
+                            class="btn fm-btn-primary w-100">
+                        Confirmar reserva
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial"/>
+
+    <script src="~/js/appointments.js"
+            asp-append-version="true"></script>
+}

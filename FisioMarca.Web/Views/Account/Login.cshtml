@@ -1,0 +1,122 @@
+@model FisioMarca.Web.Models.ViewModels.Account.LoginViewModel
+
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<div class="fm-login-page">
+
+    <div class="fm-login-card">
+
+        <div class="fm-login-brand">
+
+            <div class="fm-logo">FM</div>
+
+            <h1>FisioMarca</h1>
+
+            <p>Centro de fisioterapia</p>
+
+        </div>
+
+        <div class="fm-login-heading">
+
+            <h2>Bienvenido de nuevo</h2>
+
+            <p>Ingresa a tu cuenta para continuar con tu atención.</p>
+
+        </div>
+
+        <div id="loginMessage"
+             class="alert d-none"
+             role="alert">
+        </div>
+
+        <form id="loginForm"
+              asp-controller="Account"
+              asp-action="LoginAjax"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div class="mb-4">
+
+                <label asp-for="Email"
+                       class="form-label">
+                </label>
+
+                <input asp-for="Email"
+                       class="form-control fm-input"
+                       placeholder="usuario@correo.com"
+                       autocomplete="username" />
+
+                <span asp-validation-for="Email"
+                      class="text-danger small">
+                </span>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label asp-for="Password"
+                       class="form-label">
+                </label>
+
+                <div class="fm-password-wrapper">
+
+                    <input asp-for="Password"
+                           class="form-control fm-input"
+                           placeholder="Ingresa tu contraseña"
+                           autocomplete="current-password" />
+
+                    <button type="button"
+                            id="togglePassword"
+                            class="fm-password-toggle">
+                        Mostrar
+                    </button>
+
+                </div>
+
+                <span asp-validation-for="Password"
+                      class="text-danger small">
+                </span>
+
+            </div>
+
+            <button type="submit"
+                    id="btnLogin"
+                    class="btn fm-btn-primary w-100">
+
+                <span id="loginButtonText">
+                    Iniciar sesión
+                </span>
+
+                <span id="loginSpinner"
+                      class="spinner-border spinner-border-sm d-none">
+                </span>
+
+            </button>
+
+        </form>
+
+        <div class="fm-login-footer">
+
+            <div class="fm-footer-line"></div>
+
+            <strong>FisioMarca</strong>
+
+            <p>Tu bienestar es nuestra prioridad.</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/account.js"
+            asp-append-version="true">
+    </script>
+}

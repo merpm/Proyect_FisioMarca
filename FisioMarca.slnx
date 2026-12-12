@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FisioMarca.Web/FisioMarca.Web.csproj" />
+  <Project Path="FisioMarca/FisioMarca.csproj" />
+</Solution>

@@ -1,0 +1,208 @@
+﻿@using Microsoft.AspNetCore.Http
+
+@{
+    var token = Context.Session.GetString("AccessToken");
+    var role = Context.Session.GetString("UserRole") ?? "";
+    var userName = Context.Session.GetString("UserName") ?? "Usuario";
+
+    var isAuthenticated = !string.IsNullOrWhiteSpace(token);
+
+    var initial = string.IsNullOrWhiteSpace(userName)
+        ? "U"
+        : userName.Substring(0, 1).ToUpperInvariant();
+}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - FisioMarca</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body>
+
+@if (isAuthenticated)
+{
+    <div class="fm-app-shell">
+
+        <aside class="fm-sidebar" id="fmSidebar">
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="fm-sidebar-brand">
+
+                <span class="fm-brand-icon">FM</span>
+
+                <span>
+                    <strong>FisioMarca</strong>
+                    <small>Centro de fisioterapia</small>
+                </span>
+
+            </a>
+
+            <div class="fm-sidebar-user">
+                <div class="fm-user-avatar">@initial</div>
+
+                <div>
+                    <strong>@userName</strong>
+                    <small>@role</small>
+                </div>
+            </div>
+
+            <div class="fm-menu-title">MENÚ PRINCIPAL</div>
+
+            <nav class="fm-sidebar-nav">
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="fm-menu-link">
+                    <span class="fm-menu-icon">01</span>
+                    <span>Inicio</span>
+                </a>
+
+                @if (role == "PATIENT")
+                {
+                    <div class="fm-menu-title">MI ATENCIÓN</div>
+
+                    <a asp-controller="Catalog"
+                       asp-action="Index"
+                       class="fm-menu-link">
+                        <span class="fm-menu-icon">02</span>
+                        <span>Servicios</span>
+                    </a>
+
+                    <a asp-controller="Cart"
+                       asp-action="Index"
+                       class="fm-menu-link">
+                        <span class="fm-menu-icon">03</span>
+                        <span>Mi carrito</span>
+                    </a>
+
+                    <a asp-controller="Appointments"
+                       asp-action="Create"
+                       class="fm-menu-link">
+                        <span class="fm-menu-icon">04</span>
+                        <span>Reservar cita</span>
+                    </a>
+
+                }
+
+                @if (role == "ADMIN")
+                {
+                    <div class="fm-menu-title">ADMINISTRACIÓN</div>
+
+                    <a asp-controller="Admin"
+                       asp-action="Index"
+                       class="fm-menu-link">
+                        <span class="fm-menu-icon">02</span>
+                        <span>Panel administrativo</span>
+                    </a>
+                }
+
+                @if (role == "PHYSIOTHERAPIST")
+                {
+                    <div class="fm-menu-title">ÁREA PROFESIONAL</div>
+
+                    <a asp-controller="Physiotherapist"
+                       asp-action="Index"
+                       class="fm-menu-link">
+                        <span class="fm-menu-icon">02</span>
+                        <span>Mi agenda</span>
+                    </a>
+                }
+
+            </nav>
+
+            <div class="fm-sidebar-bottom">
+
+                <div class="fm-sidebar-help">
+                    <strong>FisioMarca</strong>
+                    <small>Tu bienestar es nuestra prioridad.</small>
+                </div>
+
+                <form asp-controller="Account"
+                      asp-action="Logout"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit" class="fm-logout-link">
+                        Cerrar sesión
+                    </button>
+
+                </form>
+
+            </div>
+
+        </aside>
+
+        <div class="fm-main-area">
+
+            <header class="fm-topbar">
+
+                <button type="button"
+                        id="btnSidebar"
+                        class="fm-sidebar-toggle"
+                        aria-label="Abrir menú">
+                    ☰
+                </button>
+
+                <div class="fm-topbar-title">
+                    <strong>@ViewData["Title"]</strong>
+                    <small>Plataforma de gestión FisioMarca</small>
+                </div>
+
+                <div class="fm-topbar-profile">
+                    <div class="fm-user-avatar">@initial</div>
+                    <span>@userName</span>
+                </div>
+
+            </header>
+
+            <main class="fm-content">
+                @RenderBody()
+            </main>
+
+            <footer class="fm-footer">
+                <strong>FisioMarca</strong>
+                <span>© @DateTime.Now.Year - Centro de fisioterapia</span>
+            </footer>
+
+        </div>
+
+    </div>
+}
+else
+{
+    <main class="fm-public-main">
+        @RenderBody()
+    </main>
+
+    <footer class="fm-public-footer">
+        <strong>FisioMarca</strong>
+        <span>Tu bienestar es nuestra prioridad.</span>
+    </footer>
+}
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="~/js/site.js"
+        asp-append-version="true"></script>
+
+@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

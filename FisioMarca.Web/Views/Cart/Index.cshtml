@@ -1,0 +1,75 @@
+﻿@{
+    ViewData["Title"] = "Mi carrito";
+}
+
+<div class="fm-page-container">
+
+    <div class="fm-page-heading">
+        <div>
+            <span class="fm-eyebrow">TU PROCESO DE ATENCIÓN</span>
+            <h1>Mi carrito</h1>
+            <p>Revisa los servicios seleccionados antes de reservar.</p>
+        </div>
+    </div>
+
+    <form id="cartTokenForm">
+        @Html.AntiForgeryToken()
+    </form>
+
+    <div class="row g-4">
+
+        <div class="col-lg-8">
+            <div class="fm-content-card">
+
+                <div class="fm-card-header">
+                    <h2>Servicios seleccionados</h2>
+                </div>
+
+                <div id="cartItems">
+                    <p class="text-muted">Cargando carrito...</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="fm-content-card">
+
+                <h2>Resumen de compra</h2>
+
+                <div class="fm-summary-row">
+                    <span>Total de servicios</span>
+                    <strong id="cartTotalItems">0</strong>
+                </div>
+
+                <div class="fm-summary-row">
+                    <span>Duración total</span>
+                    <strong id="cartDuration">0 min</strong>
+                </div>
+
+                <hr/>
+
+                <div class="fm-summary-total">
+                    <span>Total</span>
+                    <strong id="cartAmount">S/ 0.00</strong>
+                </div>
+
+                <a asp-controller="Appointments"
+                   asp-action="Create"
+                   class="btn fm-btn-primary w-100 mt-3">
+                    Continuar con la reserva
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div id="cartMessage" class="mt-3"></div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/cart.js"
+            asp-append-version="true"></script>
+}

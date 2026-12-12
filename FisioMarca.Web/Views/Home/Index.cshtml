@@ -1,0 +1,192 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+
+    var role = ViewBag.UserRole as string;
+    var userName = ViewBag.UserName as string;
+}
+
+<div class="fm-dashboard">
+
+    <section class="fm-welcome-panel">
+
+        <div class="fm-welcome-content">
+
+            <span class="fm-welcome-label">
+                CENTRO DE FISIOTERAPIA
+            </span>
+
+            <h1>
+                ¡Hola, @userName!
+            </h1>
+
+            <p>
+                Bienvenido a FisioMarca.
+                Estamos aquí para acompañarte en tu recuperación.
+            </p>
+
+            @if (role == "PATIENT")
+            {
+                <a asp-controller="Catalog"
+                   asp-action="Index"
+                   class="btn fm-btn-light">
+                    Explorar servicios
+                </a>
+            }
+
+        </div>
+
+        <div class="fm-welcome-logo">
+            FM
+        </div>
+
+    </section>
+
+    @if (ViewBag.MustChangePassword == true)
+    {
+        <div class="alert alert-warning mt-4">
+            <strong>Actualización de seguridad:</strong>
+            debes cambiar tu contraseña antes de utilizar
+            las funcionalidades protegidas.
+        </div>
+    }
+
+    @if (role == "PATIENT")
+    {
+        <div class="fm-section-heading">
+            <div>
+                <h2>Tu espacio de bienestar</h2>
+                <p>Accede rápidamente a los servicios de FisioMarca.</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-xl-4 col-md-6">
+
+                <div class="fm-dashboard-card">
+
+                    <div class="fm-dashboard-card-icon">01</div>
+
+                    <h3>Catálogo de servicios</h3>
+
+                    <p>
+                        Descubre nuestras evaluaciones y tratamientos
+                        fisioterapéuticos.
+                    </p>
+
+                    <a asp-controller="Catalog"
+                       asp-action="Index"
+                       class="fm-card-link">
+                        Ver servicios →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-xl-4 col-md-6">
+
+                <div class="fm-dashboard-card">
+
+                    <div class="fm-dashboard-card-icon">02</div>
+
+                    <h3>Mi carrito</h3>
+
+                    <p>
+                        Revisa los servicios seleccionados
+                        antes de realizar tu reserva.
+                    </p>
+
+                    <a asp-controller="Cart"
+                       asp-action="Index"
+                       class="fm-card-link">
+                        Consultar carrito →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-xl-4 col-md-6">
+
+                <div class="fm-dashboard-card">
+
+                    <div class="fm-dashboard-card-icon">03</div>
+
+                    <h3>Reservar una cita</h3>
+
+                    <p>
+                        Selecciona el profesional y horario
+                        para tu próxima atención.
+                    </p>
+
+                    <a asp-controller="Appointments"
+                       asp-action="Create"
+                       class="fm-card-link">
+                        Reservar ahora →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+    @if (role == "ADMIN")
+    {
+        <div class="fm-section-heading">
+            <div>
+                <h2>Administración del centro</h2>
+                <p>Accede a las herramientas administrativas.</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+                <div class="fm-dashboard-card">
+                    <div class="fm-dashboard-card-icon">01</div>
+                    <h3>Gestión administrativa</h3>
+                    <p>Administra los módulos del centro.</p>
+
+                    <a asp-controller="Admin"
+                       asp-action="Index"
+                       class="fm-card-link">
+                        Abrir administración →
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    }
+
+    @if (role == "PHYSIOTHERAPIST")
+    {
+        <div class="fm-section-heading">
+            <div>
+                <h2>Área profesional</h2>
+                <p>Accede a las herramientas para tus atenciones.</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+                <div class="fm-dashboard-card">
+                    <div class="fm-dashboard-card-icon">01</div>
+                    <h3>Mi agenda</h3>
+                    <p>Consulta tu espacio profesional.</p>
+
+                    <a asp-controller="Physiotherapist"
+                       asp-action="Index"
+                       class="fm-card-link">
+                        Abrir mi agenda →
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    }
+
+</div>

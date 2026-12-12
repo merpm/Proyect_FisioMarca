@@ -1,0 +1,40 @@
+﻿# Visual Studio
+.vs/
+*.suo
+*.user
+
+# Compilación .NET
+**/bin/
+**/obj/
+**/Debug/
+**/Release/
+**/TestResults/
+
+# Configuración sensible
+/FisioMarca/appsettings.json
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/secrets.json
+**/.env
+**/.env.*
+!**/.env.example
+
+# Almacenamiento privado y comprobantes
+**/PrivateStorage/
+**/wwwroot/uploads/
+**/wwwroot/proofs/
+
+# Certificados y claves
+*.pfx
+*.p12
+*.key
+*.pem
+
+# Bases de datos y respaldos
+*.mdf
+*.ldf
+*.ndf
+*.bak
+
+# Dependencias
+node_modules/
